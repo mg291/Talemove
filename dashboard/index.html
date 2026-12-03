@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TALEMOVE Unternehmens-Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dash.css">
+</head>
+<body>
+<div class="pbar"><b>TALEMOVE Prototyp</b><span>Ansicht:</span>
+  <div class="mode" role="group" aria-label="Ansicht"><button data-mode="co" class="on">Betrieb</button><button data-mode="admin">TALEMOVE-Admin</button></div>
+  <span class="sp"></span><button class="l" data-go="onboarding">Registrierung eines Betriebs ansehen</button><a href="../app/">Zur Studierenden-App</a><button class="l" data-act="reset">Demo zurücksetzen</button></div>
+<div class="shell"><nav class="side" id="side" aria-label="Navigation"></nav><main class="main" id="main"></main></div>
+<div id="overlay"></div><div class="toast" id="toast" role="status"></div>
+<script src="../shared/data.js"></script>
+<script src="../shared/store.js"></script>
+<script src="../shared/i18n.js"></script>
+<script src="dash.js"></script>
+</body>
+</html>
