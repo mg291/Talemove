@@ -73,7 +73,7 @@ const stIc = s => s === 'verified' || s === 'done' ? `<span class="st ok">${ic('
 const stTag = s => s === 'verified' ? `<span class="tag ok">${t('verified')}</span>` : s === 'done' ? `<span class="tag ok">${t('complete')}</span>` : s === 'review' ? `<span class="tag rv">${t('in_review')}</span>` : `<span class="tag">${t('missing')}</span>`;
 const apTag = s => `<span class="tag ${({ submitted: '', review: 'rv', interview: 'a', offer: 'ok', rejected: 'no', withdrawn: 'no' })[s]}">${t('s_' + s)}</span>`;
 const ORDER = ['submitted', 'review', 'interview', 'offer'];
-const msgText = (m, orig) => { if (!m.key) return m.text || ''; const a = st.apps.find(x => x.id === m.appId), j = D.job(a.jobId); return fill((orig || lang() === 'de') ? D.MSG[m.key].de : L(D.MSG[m.key]), { first: D.STUDENT.first, contact: j.contact, start: orig || lang() === 'de' ? new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(j.start + '-01T12:00:00Z')) : month(j.start) }); };
+const msgText = (m, orig) => { if (!m.key) return (lang() !== 'de' && !orig && m.textEn) || m.text || ''; const a = st.apps.find(x => x.id === m.appId), j = D.job(a.jobId); return fill((orig || lang() === 'de') ? D.MSG[m.key].de : L(D.MSG[m.key]), { first: D.STUDENT.first, contact: j.contact, start: orig || lang() === 'de' ? new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(j.start + '-01T12:00:00Z')) : month(j.start) }); };
 const unread = () => st.msgs.some(m => m.from === 'company' && !ui.read[m.id]);
 const docOk = k => ['verified', 'done'].includes(st.student.docs[k]);
 

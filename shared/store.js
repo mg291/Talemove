@@ -26,7 +26,7 @@ TM.store = (() => {
       { id: 'mo3b', appId: 'o3', from: 'student', qkey: 'q1', t: t - 2 * DAY + 36e5 },
       { id: 'mo8', appId: 'o8', from: 'company', key: 'offer', type: 'offer', t: t - 15 * DAY },
       { id: 'mo8b', appId: 'o8', from: 'student', qkey: 'q2', t: t - 14 * DAY },
-      { id: 'mo8c', appId: 'o8', from: 'company', text: 'Gern! Du bekommst ein möbliertes Zimmer in unserem Azubi-Haus, fünf Minuten vom Werk entfernt. Die Miete ist im ersten Jahr kostenlos.', t: t - 14 * DAY + 2 * 36e5 }
+      { id: 'mo8c', appId: 'o8', from: 'company', text: 'Gern! Du bekommst ein möbliertes Zimmer in unserem Azubi-Haus, fünf Minuten vom Werk entfernt. Die Miete ist im ersten Jahr kostenlos.', textEn: 'Of course! You will get a furnished room in our apprentice house, five minutes from the plant. The rent is free in the first year.', t: t - 14 * DAY + 2 * 36e5 }
     ];
     return {
       v: 2, lang: 'en',

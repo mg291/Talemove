@@ -3,7 +3,7 @@
 Klickbarer Prototyp der TALEMOVE-Plattform zur Vermittlung indonesischer SMK-Absolventinnen und -Absolventen in deutsche Ausbildungsbetriebe.
 
 - `app/`: App für Studierende (mobil, Bahasa Indonesia / Englisch / Deutsch)
-- `dashboard/`: Dashboard für Ausbildungsbetriebe (Desktop, Deutsch) mit Admin-Bereich
+- `dashboard/`: Dashboard für Ausbildungsbetriebe (Desktop, Deutsch und Englisch, umschaltbar) mit Admin-Bereich
 - `shared/`: gemeinsame Beispieldaten (`data.js`), Demo-Zustand (`store.js`) und App-Texte (`i18n.js`)
 - `index.html`: Startseite mit Links zu beiden Oberflächen
 
