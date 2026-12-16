@@ -361,46 +361,46 @@ $nb.addEventListener('click', () => { $nb.classList.remove('on'); const [s, id] 
 
 /* presenter notes (German) */
 const NOTES = {
-  welcome: ['Begrüßung und Sprachwahl', 'Die Demo läuft auf Englisch. Bahasa Indonesia und Deutsch lassen sich jederzeit umschalten, auch oben auf der Startseite.'],
-  register: ['Registrierung mit SMK-Code', 'Nur Schülerinnen und Schüler von Partner-SMKs können sich registrieren. Die Schule bestätigt die Zugehörigkeit. Die Einwilligung zum Datenschutz ist Pflicht.'],
-  wizard: ['Profil-Assistent', 'Vier kurze Schritte. Vieles ist von der SMK vorausgefüllt. Putri lädt nur Reisepass und B1-Zertifikat selbst hoch.'],
-  status: ['Profilstatus', 'Der zentrale Screen: Was ist geprüft, was fehlt, was darf Putri schon. Bewerben geht erst, wenn TALEMOVE alles geprüft hat.'],
-  home: ['Startseite', 'Passende Stellen, Stand der Bewerbungen und tägliches Lernen auf einen Blick.'],
-  jobs: ['Stellensuche und Filter', 'Filter nach Branche, Region und Deutschniveau. Alle Betriebe sind von TALEMOVE geprüft.'],
-  saved: ['Gemerkte Stellen', 'Während der Profilprüfung kann Putri schon Stellen sammeln.'],
-  job: ['Stellendetail', 'Maschinell übersetzt, mit Umschalter auf das deutsche Original. Die Checkliste unten zeigt, wie gut Putri passt.'],
-  apply: ['Bewerbung bestätigen', 'Vorschau dessen, was der Betrieb sieht. Damit willigt Putri ein, ihre Unterlagen genau mit diesem Betrieb zu teilen.'],
-  done: ['Bewerbung gesendet', 'Die Bewerbung liegt jetzt beim Betrieb. Weiter geht es rechts in der Demo-Steuerung.'],
-  applied: ['Meine Bewerbungen', 'Ein Status für alle Beteiligten: Eingereicht, In Prüfung, Gespräch, Zusage.'],
-  application: ['Bewerbungsdetail', 'Zeitleiste mit allen Schritten. Zurückziehen ist bis zur Zusage jederzeit möglich.'],
-  messages: ['Nachrichten', 'Nur Betriebe eröffnen ein Gespräch. So bleibt der Kanal frei von Spam.'],
-  chat: ['Gesprächsverlauf', 'Der Betrieb schreibt auf Deutsch, Putri liest übersetzt. Termine erscheinen in deutscher und indonesischer Zeit.'],
-  journey: ['Weg nach Deutschland', 'Nach der Zusage begleitet die App bis zum ersten Arbeitstag: Vertrag, Zustimmung der Bundesagentur, Visum, Ankunft.'],
-  learn: ['Infohub', 'Leitfäden zu Visum, Leben in Deutschland, Arbeit und Deutschlernen, dazu ein Fachglossar.'],
-  article: ['Infohub-Artikel', 'Kurze, geprüfte Leitfäden mit Stand-Datum. Keine Rechtsberatung, sondern Orientierung.'],
-  glossary: ['Fachglossar', 'Wichtige Fachwörter je Fachrichtung, mit Artikelfarbe und Aussprache zum Anhören.'],
-  profile: ['Profil und Einstellungen', 'Dokumente mit Prüfstatus, Sprachen, Datenschutz. Die Daten liegen in der EU.']
+  welcome: ['Welcome and language choice', 'The demo runs in English. Bahasa Indonesia and German can be switched at any time, also at the top of the home screen.'],
+  register: ['Registration with SMK code', 'Only students of partner vocational schools (SMK) can register. The school confirms the membership. Consent to data protection is required.'],
+  wizard: ['Profile wizard', 'Four short steps. Much is pre-filled by the SMK. Putri only uploads her passport and her B1 certificate herself.'],
+  status: ['Profile check', 'The central screen: what is verified, what is missing, what Putri can already do. Applying is only possible after TALEMOVE has verified everything.'],
+  home: ['Home', 'Matching vacancies, status of applications and daily learning at a glance.'],
+  jobs: ['Job search and filters', 'Filter by industry, region and German level. All companies are verified by TALEMOVE.'],
+  saved: ['Saved jobs', 'While her profile is being checked, Putri can already collect vacancies.'],
+  job: ['Job detail', 'Machine-translated, with a toggle to the German original. The checklist at the bottom shows how well Putri matches.'],
+  apply: ['Confirm application', 'Preview of what the company will see. With this step Putri agrees to share her documents with this company only.'],
+  done: ['Application sent', 'The application is now with the company. Continue with the demo controls on the right.'],
+  applied: ['My applications', 'One status for everyone involved: submitted, in review, interview, offer.'],
+  application: ['Application detail', 'Timeline with all steps. Withdrawing is possible at any time until an offer is made.'],
+  messages: ['Messages', 'Only companies can start a conversation. This keeps the channel free of spam.'],
+  chat: ['Conversation', 'The company writes in German, Putri reads a translation. Interview times appear in German and Indonesian time.'],
+  journey: ['Road to Germany', 'After the offer, the app guides Putri to her first working day: contract, approval of the Federal Employment Agency, visa, arrival.'],
+  learn: ['Learning hub', 'Guides on the visa, life in Germany, work and learning German, plus a glossary of technical terms.'],
+  article: ['Learning hub article', 'Short, reviewed guides with a review date. Orientation, not legal advice.'],
+  glossary: ['Glossary', 'Key technical terms for each field, with article colours and pronunciation.'],
+  profile: ['Profile and settings', 'Documents with verification status, languages, privacy. The data is stored in the EU.']
 };
-function renderNotes(s) { const el = document.getElementById('now'); if (!el) return; const n = NOTES[s] || ['', '']; el.innerHTML = `<small>Gerade zu sehen</small><b>${n[0]}</b><p>${n[1]}</p>`; }
+function renderNotes(s) { const el = document.getElementById('now'); if (!el) return; const n = NOTES[s] || ['', '']; el.innerHTML = `<small>On screen now</small><b>${n[0]}</b><p>${n[1]}</p>`; }
 
-/* demo controls (German, for the presenter) */
+/* demo controls (for the presenter) */
 const $demo = document.getElementById('demo');
 function renderDemo() {
   const a = H.latestActive(st), stx = a && a.status, inv = a && H.msgsFor(st, a.id).find(m => m.type === 'interview');
   const ver = H.verified(st), steps = [
-    ['app', 'Putri registriert sich', 'In der App: Los geht’s, Konto erstellen, Profil ausfüllen.', st.student.wizardDone],
-    ['tm', 'TALEMOVE prüft das Profil', 'Im Dashboard: Admin-Bereich.', ver, ['verify', 'Dokumente freigeben', st.student.wizardDone && !ver]],
-    ['app', 'Putri bewirbt sich', 'Zum Beispiel bei Brennecke Antriebstechnik, Mechatronik.', st.apps.length > 0],
-    ['co', 'Betrieb sichtet die Bewerbung', 'Im Dashboard: Bewerbungseingang.', a && ORDER.indexOf(stx) >= 1, ['review', 'Auf „In Prüfung“ setzen', stx === 'submitted']],
-    ['co', 'Betrieb lädt zum Gespräch ein', 'Mit zwei Terminvorschlägen.', a && ORDER.indexOf(stx) >= 2, ['invite', 'Einladung senden', stx === 'review' || stx === 'submitted']],
-    ['app', 'Putri wählt einen Termin', 'In der App unter Nachrichten.', inv && inv.chosen != null],
-    ['co', 'Betrieb sagt zu', 'Provision wird bei Vertragsunterschrift fällig.', stx === 'offer', ['offer', 'Zusage senden', stx === 'interview']],
-    ['app', 'Putri startet ihre Checkliste', 'Weg nach Deutschland, Schritt für Schritt.', Object.values(st.journey).some(Boolean)]
+    ['app', 'Putri registers', 'In the app: get started, create an account, complete the profile.', st.student.wizardDone],
+    ['tm', 'TALEMOVE verifies the profile', 'In the dashboard: admin back office.', ver, ['verify', 'Approve documents', st.student.wizardDone && !ver]],
+    ['app', 'Putri applies', 'For example to Brennecke Antriebstechnik, mechatronics.', st.apps.length > 0],
+    ['co', 'Company reviews the application', 'In the dashboard: applicant inbox.', a && ORDER.indexOf(stx) >= 1, ['review', 'Set to “In review”', stx === 'submitted']],
+    ['co', 'Company invites to an interview', 'With two proposed time slots.', a && ORDER.indexOf(stx) >= 2, ['invite', 'Send invitation', stx === 'review' || stx === 'submitted']],
+    ['app', 'Putri chooses a time', 'In the app under Messages.', inv && inv.chosen != null],
+    ['co', 'Company makes an offer', 'The commission becomes due when the contract is signed.', stx === 'offer', ['offer', 'Send offer', stx === 'interview']],
+    ['app', 'Putri starts her checklist', 'Road to Germany, step by step.', Object.values(st.journey).some(Boolean)]
   ];
   const cur = steps.findIndex(s => !s[3]);
-  $demo.innerHTML = `<h2>Demo-Steuerung</h2><p>Simuliert die Schritte von Betrieb und TALEMOVE. Dasselbe geht im Dashboard: in einem zweiten Tab öffnen, beide bleiben synchron.</p>
-  ${steps.map((s, i) => `<div class="dstep ${s[3] ? 'done' : ''} ${i === cur ? 'cur' : ''}"><span class="n">${s[3] ? '✓' : i + 1}</span><div><span class="who ${s[0]}">${({ app: 'App', tm: 'TALEMOVE', co: 'Betrieb' })[s[0]]}</span><b style="display:inline">${s[1]}</b><small>${s[2]}</small>${s[4] ? `<button class="dbtn" data-demo="${s[4][0]}" ${s[4][2] ? '' : 'disabled'}>${s[4][1]}</button>` : ''}</div></div>`).join('')}
-  <div class="dfoot"><a class="dlink" href="../dashboard/" target="_blank" rel="noopener">Dashboard in neuem Tab öffnen</a><button data-demo="skip">Zum geprüften Profil springen</button><button data-demo="reset">Demo zurücksetzen</button></div>`;
+  $demo.innerHTML = `<h2>Demo controls</h2><p>Simulates the steps of the company and of TALEMOVE. You can do the same in the dashboard: open it in a second tab, both stay in sync.</p>
+  ${steps.map((s, i) => `<div class="dstep ${s[3] ? 'done' : ''} ${i === cur ? 'cur' : ''}"><span class="n">${s[3] ? '✓' : i + 1}</span><div><span class="who ${s[0]}">${({ app: 'App', tm: 'TALEMOVE', co: 'Company' })[s[0]]}</span><b style="display:inline">${s[1]}</b><small>${s[2]}</small>${s[4] ? `<button class="dbtn" data-demo="${s[4][0]}" ${s[4][2] ? '' : 'disabled'}>${s[4][1]}</button>` : ''}</div></div>`).join('')}
+  <div class="dfoot"><a class="dlink" href="../dashboard/" target="_blank" rel="noopener">Open dashboard in a new tab</a><button data-demo="skip">Skip to verified profile</button><button data-demo="reset">Reset demo</button></div>`;
 }
 $demo.addEventListener('click', e => {
   const b = e.target.closest('[data-demo]'); if (!b || b.disabled) return; const a = H.latestActive(st);
